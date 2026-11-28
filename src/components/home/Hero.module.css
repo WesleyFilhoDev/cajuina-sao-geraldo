@@ -1,0 +1,241 @@
+.hero {
+  max-width: var(--sg-max);
+  margin: 0 auto;
+  padding: 24px var(--sg-gutter) 80px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+}
+
+.copy {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.kicker {
+  margin: 0;
+  align-self: flex-start;
+  padding: 8px 16px;
+  border: 2px solid var(--sg-verde);
+  border-radius: 999px;
+  font-family: var(--sg-font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sg-verde);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--sg-font-display);
+  font-weight: 900;
+  font-size: clamp(52px, 7.2vw, 104px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--sg-verde);
+}
+
+.accent {
+  color: var(--sg-telha);
+}
+
+.lead {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--sg-texto);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+/* ---------- Ilustração: sol, arco, latas e garrafa ---------- */
+
+.art {
+  flex: 1 1 440px;
+  min-width: 0;
+  position: relative;
+  height: clamp(440px, 46vw, 640px);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.sun {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(86%, 540px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--sg-amarelo);
+  animation: idleSun 6s ease-in-out infinite alternate;
+}
+
+.arc {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(100%, 630px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  border-radius: 50%;
+  border: 22px solid transparent;
+  border-top-color: var(--sg-verde);
+  border-left-color: var(--sg-verde);
+  animation: idleArc 7s ease-in-out infinite alternate;
+}
+
+.canLeft,
+.canRight {
+  position: absolute;
+  bottom: 4%;
+  height: 50%;
+  width: auto;
+  transform-origin: 50% 100%;
+}
+
+.canLeft {
+  left: 2%;
+  transform: rotate(-9deg);
+  animation: idleLeft 3.8s ease-in-out infinite alternate;
+}
+
+.canRight {
+  right: 2%;
+  transform: rotate(9deg);
+  animation: idleRight 4.4s ease-in-out -1.6s infinite alternate;
+}
+
+.bottle {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  transform: translateX(-50%);
+  animation: float 4.2s ease-in-out infinite;
+}
+
+.badgeLayer {
+  transform-origin: 85% 12%;
+}
+
+.badge {
+  position: absolute;
+  right: 9%;
+  top: 5%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--sg-telha);
+  color: var(--sg-creme);
+  border: 4px solid var(--sg-creme);
+  box-shadow: 0 0 0 3px var(--sg-telha);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: rotate(12deg);
+  font-family: var(--sg-font-display);
+  animation: idleBadge 3.2s ease-in-out infinite alternate;
+}
+
+.badgeValue {
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.badgeLabel {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-18px);
+  }
+}
+
+@keyframes idleSun {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+@keyframes idleArc {
+  0% {
+    transform: translate(-50%, -50%) rotate(-34deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotate(-18deg);
+  }
+}
+
+@keyframes idleLeft {
+  0% {
+    transform: rotate(-9deg) translateY(0);
+  }
+
+  100% {
+    transform: rotate(-5deg) translateY(-16px);
+  }
+}
+
+@keyframes idleRight {
+  0% {
+    transform: rotate(9deg) translateY(0);
+  }
+
+  100% {
+    transform: rotate(5deg) translateY(-14px);
+  }
+}
+
+@keyframes idleBadge {
+  0% {
+    transform: rotate(12deg) scale(1);
+  }
+
+  100% {
+    transform: rotate(4deg) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun,
+  .arc,
+  .canLeft,
+  .canRight,
+  .bottle,
+  .badge {
+    animation: none;
+  }
+}

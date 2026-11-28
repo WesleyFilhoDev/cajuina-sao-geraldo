@@ -1,0 +1,49 @@
+.root {
+  position: relative;
+  min-height: 100vh;
+  background: var(--sg-creme);
+  color: var(--sg-tinta);
+  font-family: var(--sg-font-body);
+}
+
+/* Durante a abertura a página fica travada no topo. */
+.locked {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* A home sobe por cima da abertura, como uma folha. */
+.home {
+  position: relative;
+  z-index: 6;
+  background: var(--sg-creme);
+}
+
+.rising {
+  animation: rise 1s cubic-bezier(0.76, 0, 0.24, 1) 2.55s both;
+  box-shadow: 0 -30px 70px rgba(0, 0, 0, 0.28);
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(100vh);
+    border-radius: 64px 64px 0 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .locked {
+    height: auto;
+    overflow: visible;
+  }
+
+  .rising {
+    animation: none;
+    box-shadow: none;
+  }
+}

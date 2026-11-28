@@ -1,0 +1,241 @@
+/*
+ * Estilos globais da São Geraldo.
+ * Aqui ficam só os tokens da marca e os utilitários usados por várias seções
+ * (botões, revelação ao rolar, decoração). O resto vive em *.module.css ao lado
+ * de cada componente.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Cores da marca */
+  --sg-verde: #1f5d41;
+  --sg-verde-escuro: #143d2b;
+  --sg-verde-claro: #eaf1ec;
+  --sg-tinta: #1b2a22;
+  --sg-texto: #2b3a31;
+  --sg-texto-suave: #4a5a50;
+  --sg-creme: #fbf6ea;
+  --sg-creme-escuro: #f3ebd6;
+  --sg-telha: #b8461f;
+  --sg-amarelo: #e2a332;
+  --sg-amarelo-claro: #f2c14e;
+  --sg-marrom: #58281a;
+
+  /* Seção "Nossa história" (xilogravura) */
+  --sg-barro: #d9a86a;
+  --sg-barro-tinta: #1a120c;
+  --sg-barro-texto: #2a1d14;
+  --sg-barro-titulo: #6b1f0d;
+
+  /* Tipografia */
+  --sg-font-display: var(--font-rubik), system-ui, sans-serif;
+  --sg-font-body: var(--font-nunito-sans), system-ui, sans-serif;
+
+  /* Layout e movimento */
+  --sg-max: 1240px;
+  --sg-gutter: 24px;
+  --sg-ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sg-creme);
+  color: var(--sg-tinta);
+  font-family: var(--sg-font-body);
+}
+
+a {
+  color: var(--sg-verde);
+}
+
+a:hover {
+  color: var(--sg-telha);
+}
+
+.sg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.sg-hide {
+  visibility: hidden;
+}
+
+/* ---------- Botões ---------- */
+
+.sg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 3px solid var(--sg-verde);
+  background: var(--sg-verde);
+  color: var(--sg-creme);
+  font-family: var(--sg-font-display);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--sg-marrom);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.sg-btn:hover {
+  color: var(--sg-creme);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--sg-marrom);
+}
+
+.sg-btn:focus-visible {
+  outline: 3px solid var(--sg-amarelo);
+  outline-offset: 3px;
+}
+
+.sg-btn.ghost {
+  background: transparent;
+  color: var(--sg-verde);
+}
+
+.sg-btn.ghost:hover {
+  background: var(--sg-creme-escuro);
+  color: var(--sg-verde);
+}
+
+.sg-btn.small {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+  box-shadow: 3px 3px 0 var(--sg-marrom);
+}
+
+.sg-btn.dark {
+  background: var(--sg-tinta);
+  border-color: var(--sg-tinta);
+  box-shadow: 4px 4px 0 var(--sg-creme);
+}
+
+.sg-btn.dark:hover {
+  box-shadow: 6px 6px 0 var(--sg-creme);
+}
+
+/* ---------- Revelação ao rolar ----------
+ * O contêiner recebe data-reveal="armed" (escondido) e depois "in" (visível).
+ * Os filhos marcados com .sg-rv entram com a direção e o atraso pedidos.
+ */
+
+[data-reveal] .sg-rv {
+  transition:
+    opacity 0.7s ease,
+    transform 0.85s var(--sg-ease-out);
+}
+
+[data-reveal="armed"] .sg-rv {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+[data-reveal="armed"] .sg-rv.from-l {
+  transform: translateX(-44px);
+}
+
+[data-reveal="armed"] .sg-rv.from-r {
+  transform: translateX(44px);
+}
+
+[data-reveal="armed"] .sg-rv.pop {
+  transform: scale(0.82);
+}
+
+[data-reveal="armed"] .sg-rv.up {
+  transform: translateY(70px);
+}
+
+[data-reveal="armed"] .sg-rv.down {
+  transform: translateY(-22px);
+}
+
+[data-reveal="armed"] .sg-rv.turn {
+  transform: rotate(-40deg) scale(0.9);
+}
+
+/* Variante da seção "Nossa história": entrada um pouco mais curta. */
+[data-reveal].sg-reveal-soft .sg-rv {
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s var(--sg-ease-out);
+}
+
+[data-reveal="armed"].sg-reveal-soft .sg-rv {
+  transform: translateY(26px);
+}
+
+[data-reveal="armed"].sg-reveal-soft .sg-rv.from-r {
+  transform: translateX(40px) rotate(2deg);
+}
+
+[data-reveal="in"] .sg-rv {
+  opacity: 1;
+  transform: none;
+}
+
+.sg-rv.d1 { transition-delay: 0.08s; }
+.sg-rv.d2 { transition-delay: 0.16s; }
+.sg-rv.d3 { transition-delay: 0.26s; }
+.sg-rv.d4 { transition-delay: 0.36s; }
+.sg-rv.d5 { transition-delay: 0.46s; }
+.sg-rv.d6 { transition-delay: 0.56s; }
+.sg-rv.d7 { transition-delay: 0.66s; }
+.sg-rv.d8 { transition-delay: 0.76s; }
+
+/* ---------- Decoração (cajus, mandacarus, sóis...) ---------- */
+
+.sg-has-deco {
+  position: relative;
+}
+
+.sg-has-deco > :not(.sg-deco) {
+  position: relative;
+  z-index: 1;
+}
+
+.sg-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] .sg-rv {
+    transition: none;
+  }
+
+  /* Sem animação: o conteúdo aparece já no lugar, mesmo antes do JS. */
+  [data-reveal="armed"] .sg-rv {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .sg-btn {
+    transition: none;
+  }
+}
