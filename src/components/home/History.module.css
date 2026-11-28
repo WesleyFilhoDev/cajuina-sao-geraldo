@@ -1,0 +1,424 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  background: var(--sg-barro);
+  color: var(--sg-barro-tinta);
+}
+
+/* Bordinha serrilhada no topo, como papel de cordel. */
+.serrilha {
+  height: 22px;
+  background: url("/textures/serrilha.svg") repeat-x left top / 40px 22px;
+}
+
+.inner {
+  max-width: var(--sg-max);
+  margin: 0 auto;
+  padding: 84px var(--sg-gutter) 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+}
+
+.text {
+  flex: 1 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--sg-font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sg-barro-titulo);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--sg-font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--sg-barro-tinta);
+}
+
+.paragraph {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--sg-barro-texto);
+}
+
+/* ---------- Números ---------- */
+
+.stats {
+  margin: 0;
+  padding-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px 32px;
+}
+
+/* No HTML o rótulo (dt) vem antes do número (dd); na tela o número fica em cima. */
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  border-top: 4px solid var(--sg-barro-tinta);
+  padding-top: 14px;
+}
+
+.statValue {
+  margin: 0;
+  font-family: var(--sg-font-display);
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--sg-barro-tinta);
+}
+
+.statLabel {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--sg-barro-texto);
+}
+
+/* ---------- Xilogravura do Horto ---------- */
+
+.figure {
+  flex: 1 1 400px;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.printWrap {
+  position: relative;
+  width: min(100%, 500px);
+  padding-top: 26px;
+}
+
+.string {
+  position: absolute;
+  left: -8%;
+  top: 0;
+  width: 116%;
+  height: 30px;
+  overflow: visible;
+}
+
+.print {
+  position: relative;
+  filter: drop-shadow(10px 12px 0 rgba(26, 18, 12, 0.28));
+  transform-origin: 50% 0;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+
+.printImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.piece {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+.sol {
+  animation: spin 60s linear infinite;
+}
+
+.lua {
+  animation: rock 6s ease-in-out infinite alternate;
+}
+
+.nuvem {
+  animation: drift 9s ease-in-out infinite alternate;
+}
+
+.estrelas {
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.estrelas.late {
+  animation-delay: 0.9s;
+}
+
+.estrelas.later {
+  animation-delay: 1.7s;
+}
+
+.caju {
+  transform-origin: 50% 13%;
+  animation: swing 3.2s ease-in-out infinite alternate;
+}
+
+.caju.late {
+  animation-delay: -1.1s;
+  animation-duration: 2.8s;
+}
+
+.caju.later {
+  animation-delay: -2.1s;
+  animation-duration: 3.6s;
+}
+
+/* Asas-brancas atravessando o céu da gravura. */
+.sky {
+  position: absolute;
+  left: 5%;
+  top: 4.17%;
+  width: 90%;
+  height: 50%;
+  overflow: hidden;
+}
+
+.flight {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  animation: fly 15s linear infinite;
+}
+
+.flight.second {
+  animation-duration: 19s;
+  animation-delay: -8s;
+}
+
+.bird {
+  display: block;
+  height: auto;
+  transform-origin: 50% 55%;
+  animation: flap 0.42s ease-in-out infinite alternate;
+}
+
+.second .bird {
+  animation-duration: 0.5s;
+}
+
+.pin {
+  position: absolute;
+  top: -24px;
+  width: 20px;
+  height: 46px;
+}
+
+.pinLeft {
+  left: 17%;
+}
+
+.pinRight {
+  right: 17%;
+}
+
+.seal {
+  position: absolute;
+  right: -7%;
+  bottom: 12%;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: var(--sg-telha);
+  color: var(--sg-creme);
+  border: 3px solid var(--sg-barro-tinta);
+  box-shadow:
+    inset 0 0 0 5px var(--sg-telha),
+    inset 0 0 0 7px var(--sg-creme);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  font-family: var(--sg-font-display);
+  animation: stamp 5s ease-in-out infinite alternate;
+}
+
+.sealSmall {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sealTight {
+  letter-spacing: 0.08em;
+}
+
+.sealBig {
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.can {
+  position: absolute;
+  left: -9%;
+  bottom: -6%;
+  width: 28%;
+  height: auto;
+  filter: drop-shadow(8px 10px 0 rgba(26, 18, 12, 0.3));
+  animation: bob 4s ease-in-out infinite alternate;
+}
+
+.caption {
+  font-family: var(--sg-font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sg-barro-texto);
+}
+
+/* Paisagem do sertão caminhando no rodapé da seção (a arte tem 8× a sua altura). */
+.sertao {
+  --sertao-height: clamp(96px, 12.5vw, 150px);
+  height: var(--sertao-height);
+  background: url("/textures/sertao.svg") repeat-x left bottom / auto 100%;
+  animation: walk 120s linear infinite;
+}
+
+@keyframes sway {
+  0% {
+    transform: rotate(-1.4deg);
+  }
+
+  100% {
+    transform: rotate(0.9deg);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rock {
+  0% {
+    transform: rotate(-7deg);
+  }
+
+  100% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translateX(-14%);
+  }
+
+  100% {
+    transform: translateX(6%);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes swing {
+  0% {
+    transform: rotate(-9deg);
+  }
+
+  100% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(-14%, 0);
+  }
+
+  25% {
+    transform: translate(20%, -6px);
+  }
+
+  50% {
+    transform: translate(48%, 4px);
+  }
+
+  75% {
+    transform: translate(78%, -4px);
+  }
+
+  100% {
+    transform: translate(104%, 0);
+  }
+}
+
+@keyframes flap {
+  0% {
+    transform: scaleY(1);
+  }
+
+  100% {
+    transform: scaleY(-0.6);
+  }
+}
+
+@keyframes bob {
+  0% {
+    transform: rotate(-10deg) translateY(0);
+  }
+
+  100% {
+    transform: rotate(-7deg) translateY(-10px);
+  }
+}
+
+@keyframes stamp {
+  0% {
+    transform: rotate(8deg) scale(1);
+  }
+
+  100% {
+    transform: rotate(16deg) scale(1.05);
+  }
+}
+
+@keyframes walk {
+  to {
+    background-position: calc(var(--sertao-height) * -8) bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print,
+  .piece,
+  .bird,
+  .can,
+  .seal,
+  .sertao {
+    animation: none;
+  }
+
+  .flight {
+    display: none;
+  }
+}

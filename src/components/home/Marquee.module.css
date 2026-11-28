@@ -1,0 +1,53 @@
+.strip {
+  overflow: hidden;
+  padding: 20px 0;
+  background: var(--sg-verde);
+  color: var(--sg-creme);
+  border-top: 4px solid var(--sg-marrom);
+  border-bottom: 4px solid var(--sg-marrom);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  font-family: var(--sg-font-display);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: marquee 36s linear infinite;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 36px;
+  flex: 0 0 auto;
+}
+
+.item {
+  display: contents;
+}
+
+.dot {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sg-amarelo);
+  flex: 0 0 auto;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
